@@ -1,0 +1,178 @@
+<?php
+function getIdioma() {
+
+    if (isset($_GET['idioma'])) {
+        $idioma = $_GET['idioma'];
+        $_SESSION['idioma'] = $idioma;
+        setcookie("idioma", $idioma, time() + (86400 * 30), "/"); 
+    }
+
+    elseif (isset($_SESSION['idioma'])) {
+        $idioma = $_SESSION['idioma'];
+    }
+
+    elseif (isset($_COOKIE['idioma'])) {
+        $idioma = $_COOKIE['idioma'];
+        $_SESSION['idioma'] = $idioma;
+    }
+
+    else {
+        $idioma = 'pt';
+    }
+
+    $lang = [
+        'pt' => [
+            'home' => 'Home',
+            'cadastro' => 'Cadastro',
+            'pessoa' => 'Pessoas',
+            'produtos' => 'Produtos',
+            'servicos' =>  'Serviços',
+            'login' => 'Login',
+            'linguas' => 'Línguas',
+            'portugues' => 'Português',
+            'ingles' => 'Inglês',
+            'espanhol' => 'Espanhol',
+            'sair' => 'Sair',
+            'bem_vindo' => 'Bem-vindo ao Order Employs!',
+            'descricao_home' => 'O site que você precisa para fazer a gestão de serviços, pessoas e produtos.',
+            'comece_agora' => 'Comece agora!',
+            'login_title' => 'Login | Cadastro',
+            'registerp_title' => 'Registro | Pessoas',
+            'registerpr_title' => 'Registro | Produtos',
+            'registers_title' => 'Registro | Serviços',
+            'no_account' => 'Não tem uma',
+            'have_account' => 'Já tem uma',
+            'account' => 'conta?',
+            'signup' => 'Cadastre-se',
+            'login_btn' => 'Entrar',
+            'signup_title' => 'Crie sua conta agora!',
+            'signin_title' => 'Entre em sua conta!',
+            'name' => 'Nome',
+            'cpf' => 'CPF',
+            'email' => 'E-mail',
+            'password' => 'Senha',
+            'send' => 'Enviar',
+            'people_register' => 'Cadastro de pessoas',
+            'product_register' => 'Cadastro de produtos',
+            'services_register' => 'Cadastro de serviços',
+            'search_name' => 'Insira o nome da pessoa',
+            'login_erro' => 'E-mail ou senha incorretos',
+            'register_erro' => 'Erro ao tentar cadastrar',
+            'acao' => 'Ações',
+            'cadastro_realizado' => 'Cadastro realizado com sucesso!',
+            'precisa_login' => 'É preciso estar logado para fazer isso',
+            'no_results' => 'Nenhum resultado encontrado',
+            'confirmar' => 'Tem certeza que deseja excluir isto?',
+            'price' => 'Preço',
+            'stock' => 'Estoque',
+            'description'=> 'Descrição',
+            'editar'=> 'Editar',
+            'atualizar' => 'Atualizar',
+            'frase_dia' => 'Frase do Dia',
+            'nova_frase' => 'Nova frase',
+            'carregando' => 'Carregando conselho...'
+        ],
+        'en' => [
+            'home' => 'Home',
+            'cadastro' => 'Register',
+            'pessoa' => 'Persons',
+            'produtos' => 'Products',
+            'servicos' =>  'Services',
+            'login' => 'Login',
+            'linguas' => 'Languages',
+            'portugues' => 'Portuguese',
+            'ingles' => 'English',
+            'espanhol' => 'Spanish',
+            'sair' => 'Logout',
+            'bem_vindo' => 'Welcome to Order Employs!',
+            'cadastro' => 'Register',
+            'login' => 'Login',
+            'descricao_home' => 'The site you need to manage services, people, and products.',
+            'comece_agora' => 'Get started now!',
+            'login_title' => 'Login | Register',
+            'registerp_title' => 'Register | Persons',
+            'registerpr_title' => 'Register | Products',
+            'registers_title' => 'Register | Services',
+            'no_account' => 'Don’t have an',
+            'have_account' => 'You alredy have an',
+            'account' => 'account?',
+            'signup' => 'Sign up',
+            'login_btn' => 'Login',
+            'signup_title' => 'Create your account now!',
+            'signin_title' => 'Sign into your account!',
+            'name' => 'Name',
+            'cpf' => 'CPF',
+            'email' => 'Email',
+            'password' => 'Password',
+            'send' => 'Submit',
+            'people_register' => 'Persons register',
+            'product_register' => 'Products register',
+            'services_register' => 'Services register',
+            'search_name' => 'Enter the person’s name',
+            'login_erro' => 'Wrong password or e-mail',
+            'register_erro' => 'Error trying to register',
+            'acao' => 'Actions',
+            'cadastro_realizado' => 'Registration completed successfully!',
+            'precisa_login' => 'Login required to do this',
+            'no_results' => 'No results found',
+            'confirmar' => 'Are you sure you want to delete this?',
+            'price' => 'Price',
+            'stock' => 'Stock',
+            'description'=> 'Description',
+            'frase_dia' => 'Phrase of the Day',
+            'nova_frase' => 'New phrase',
+            'carregando' => 'Loading advice...'
+        ],
+        'es' => [
+            'home' => 'Inicio',
+            'cadastro' => 'Registro',
+            'pessoa' => 'Personas',
+            'produtos' => 'Productos',
+            'servicos' =>  'Servicios',
+            'login' => 'Iniciar sesíon',
+            'linguas' => 'Idiomas',
+            'portugues' => 'Portugués',
+            'ingles' => 'Inglés',
+            'espanhol' => 'Español',
+            'sair' => 'Salir',
+            'bem_vindo' => '¡Bienvenido a Order Employs!',
+            'descricao_home' => 'El sitio que necesitas para gestionar servicios, personas y productos.',
+            'comece_agora' => '¡Empieza ahora!',
+            'login_title' => 'Inicio de sesión | Registro',
+            'registerp_title' => 'Registro | Personas',
+            'registerpr_title' => 'Registro | Productos',
+            'registers_title' => 'Registro | Servicios',
+            'no_account' => '¿No tienes una',
+            'have_account' => '¿Ya tienes una?',
+            'account' => 'cuenta?',
+            'signup' => 'Regístrate',
+            'login_btn' => 'Iniciar sesión',
+            'signup_title' => '¡Crea tu cuenta ahora!',
+            'signin_title' => '¡Inicia sesión en tu cuenta!',
+            'name' => 'Nombre',
+            'cpf' => 'CPF',
+            'email' => 'Correo electrónico',
+            'password' => 'Contraseña',
+            'send' => 'Enviar',
+            'people_register' => 'Registro de personas',
+            'product_register' => 'Registro de productos',
+            'services_register' => 'Registro de servicios',
+            'search_name' => 'Ingresa el nombre de la persona',
+            'login_erro' => 'Correo electrónico o contraseña incorrectos',
+            'register_erro' => 'Error al intentar registrarse',
+            'acao' => 'Acciones',
+            'cadastro_realizado' => '¡Registro completado exitosamente!',
+            'precisa_login' => 'Es necesario iniciar sesión para hacer esto',
+            'no_results' => 'No se encontraron resultados',
+            'confirmar' => '¿Estás seguro que deseas eliminar esto?',
+            'price' => 'Precio',
+            'stock' => 'Inventario',
+            'description'=> 'Descripción',
+            'frase_dia' => 'Frase del día',
+            'nova_frase' => 'Nueva frase',
+            'carregando' => 'Cargando consejo...'
+        ]
+    ];
+
+    return $lang[$idioma] ?? $lang['pt'];
+}

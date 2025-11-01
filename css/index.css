@@ -1,0 +1,273 @@
+.hero {
+    width: 100%;
+    height: 90vh;
+    display: flex;
+    flex-direction: row;
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+.hero-text {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center; 
+    align-items: center;    
+    flex-direction: column;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.hero-img {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #121212;
+    position: relative;
+}
+
+.hero-img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 45%, #FFD700 50%, transparent 55%);
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.text-part {
+    width: 70%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.text-part::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #FFD700, #FFA500);
+    border-radius: 2px;
+}
+
+.text-part p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #b0b0b0;
+}
+
+.hero-btn {
+    padding: 12px 20px;
+    border: 2px solid #FFD700;
+    background-color: transparent;
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 16px;
+    width: fit-content;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.hero-btn:hover::before {
+    left: 100%;
+}
+
+.hero-btn:hover {
+    background-color: #FFD700;
+    color: #1a1a1a;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.hero-title {
+    color: #FFD700;
+    font-size: 48px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.hero-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, #FFD700, #FFA500);
+    border-radius: 2px;
+}
+
+.hero-img img {
+    width: 90%;
+    height: auto;
+    max-width: 700px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #FFD700;
+    position: relative;
+    z-index: 2;
+}
+
+/* Adicionando efeito de brilho no body */
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+@media (max-width: 768px) {
+
+    .hero {
+        margin-top: 10%;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hero-text, .hero-img {
+        width: 100%;
+        padding: 20px 20px;
+    }
+
+    .hero-text {
+        background: #1a1a1a;
+    }
+
+    .text-part {
+        width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+
+    .text-part::before {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .hero-img::before {
+        display: none;
+    }
+}
+
+
+/* Frase do Dia Container */
+.frase-container {
+    position: absolute;
+    top: 80px;
+    right: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 320px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.frase-container:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 193, 7, 0.5);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.frase-container h2 {
+    color: #FFC107;
+    font-size: 1.2rem;
+    margin: 0 0 16px 0;
+    font-weight: 600;
+    text-align: center;
+}
+
+.frase-container #frase {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    text-align: center;
+    min-height: 60px;
+    font-style: italic;
+}
+
+.frase-container #novaFrase {
+    width: 100%;
+    padding: 10px 20px;
+    background: #FFC107;
+    color: #2c2c2c;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.frase-container #novaFrase:hover {
+    background: #FFD54F;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+}
+
+.frase-container #novaFrase:active {
+    transform: scale(0.98);
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .frase-container {
+        position: static;
+        margin: 0 auto 30px;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .frase-container {
+        max-width: 100%;
+        padding: 20px;
+        top: 70px;
+        right: 20px;
+        left: 20px;
+    }
+
+    .frase-container h2 {
+        font-size: 1.1rem;
+    }
+
+    .frase-container #frase {
+        font-size: 0.9rem;
+        min-height: 50px;
+    }
+}
